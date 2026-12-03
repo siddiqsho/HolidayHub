@@ -1,0 +1,15 @@
+<div class="parent-countries">
+  @for (country of contryService.countries(); track country.slug) {
+    <button
+      type="button"
+      class="country"
+      (click)="contryService.openContry(country.slug)"
+    >
+      {{ country.name }}
+    </button>
+  } @empty {
+    <p>Load Country...</p>
+  }
+</div>
+
+<app-contry-modal></app-contry-modal>

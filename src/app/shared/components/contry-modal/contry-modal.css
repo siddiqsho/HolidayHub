@@ -1,0 +1,75 @@
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background-color: rgba(0, 0, 0, 0.75);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  z-index: 1000;
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+.modal {
+  position: relative;
+  width: 100%;
+  max-width: 520px;
+  max-height: 80vh;
+  overflow-y: auto;
+  background-color: #141414;
+  color: #ffffff;
+  border: 1px solid #2e2e2e;
+  border-radius: 12px;
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.modal h1 {
+  margin: 0 36px 8px 0;
+  font-size: 24px;
+}
+
+.modal button {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  width: 32px;
+  height: 32px;
+  background-color: #1e1e1e;
+  color: #ffffff;
+  border: 1px solid #333333;
+  border-radius: 8px;
+  cursor: pointer;
+  transform: rotate(45deg);
+}
+
+.modal button:hover {
+  background-color: #ffffff;
+  color: #141414;
+}
+
+.parent-holiday {
+  background-color: #1c1c1c;
+  border: 1px solid #2b2b2b;
+  border-radius: 8px;
+  padding: 12px 16px;
+}
+
+.parent-holiday h3 {
+  margin: 0 0 4px;
+  font-size: 16px;
+  font-weight: 100;
+}
+
+.parent-holiday p {
+  margin: 0;
+  font-size: 14px;
+  color: #b3b3b3;
+}
+
+.parent-holiday{
+    font-family: Arial, Helvetica, sans-serif;
+}
+

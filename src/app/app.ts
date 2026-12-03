@@ -1,8 +1,8 @@
 import { Component, signal } from '@angular/core';
 import { RouterOutlet } from '@angular/router';
-
+import { ContryHome } from './shared/components/contry-home/contry-home';
 @Component({
-  imports: [RouterOutlet],
+  imports: [ContryHome],
   selector: 'app-root',
   styleUrl: './app.css',
   templateUrl: './app.html',

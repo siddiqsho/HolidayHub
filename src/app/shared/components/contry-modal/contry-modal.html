@@ -1,0 +1,18 @@
+@if (contryService.selectContry(); as selected) {
+  <div class="modal-backdrop" (click)="contryService.closeContry()">
+    <div class="modal" (click)="$event.stopPropagation()">
+      <button type="button" (click)="contryService.closeContry()">+</button>
+
+      <h1>{{ selected.name }}</h1>
+
+      @for (holiday of selected.upcoming; track holiday.date.local + '-' + holiday.name) {
+        <div class="parent-holiday">
+          <h3>{{ holiday.name }}</h3>
+          <p>{{ holiday.date.local }}</p>
+        </div>
+      } @empty {
+        <p>Предстоящих праздников нет.</p>
+      }
+    </div>
+  </div>
+}
