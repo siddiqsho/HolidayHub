@@ -1,9 +1,9 @@
 <div class="parent-countries">
-  @for (country of contryService.countries(); track country.slug) {
+  @for (country of countries(); track country.slug) {
     <button
       type="button"
       class="country"
-      (click)="contryService.openContry(country.slug)"
+      (click)="openContry(country.slug)"
     >
       {{ country.name }}
     </button>

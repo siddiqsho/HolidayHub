@@ -1,6 +1,5 @@
 import { Component, inject } from '@angular/core';
 import { ContryService } from '../../services/contry.service';
-
 @Component({
   selector: 'app-contry-modal',
   imports: [],
