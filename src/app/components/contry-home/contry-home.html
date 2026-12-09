@@ -1,15 +1,9 @@
 <div class="parent-countries">
   @for (country of countries(); track country.slug) {
-    <button
-      type="button"
-      class="country"
-      (click)="openContry(country.slug)"
-    >
+    <a class="country" [routerLink]="['/country', country.slug]">
       {{ country.name }}
-    </button>
+    </a>
   } @empty {
     <p>Load Country...</p>
   }
 </div>
-
-<app-contry-modal></app-contry-modal>

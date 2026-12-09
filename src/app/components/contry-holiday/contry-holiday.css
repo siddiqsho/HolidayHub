@@ -1,0 +1,57 @@
+
+.page {
+  min-height: 100vh;
+  background-color: #0b0b0b;
+  color: #ffffff;
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+.content {
+  max-width: 520px;
+  margin: 0 auto;
+  padding: 24px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.content h1 {
+  margin: 0;
+  font-size: 28px;
+}
+
+.content h2 {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 400;
+  color: #b3b3b3;
+}
+
+.back {
+  color: #b3b3b3;
+  text-decoration: none;
+}
+
+.back:hover {
+  color: #ffffff;
+}
+
+.parent-holiday {
+  background-color: #1c1c1c;
+  border: 1px solid #2b2b2b;
+  border-radius: 8px;
+  padding: 12px 16px;
+}
+
+.parent-holiday h3 {
+  margin: 0 0 4px;
+  font-size: 16px;
+  font-weight: 100;
+}
+
+.parent-holiday p {
+  margin: 0;
+  font-size: 14px;
+  color: #b3b3b3;
+}
+

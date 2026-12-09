@@ -1,9 +1,11 @@
-@if (contryService.selectContry(); as selected) {
-  <div class="modal-backdrop" (click)="contryService.closeContry()">
-    <div class="modal" (click)="$event.stopPropagation()">
-      <button type="button" (click)="contryService.closeContry()">+</button>
+<div class="page">
+  <div class="content">
+    <a routerLink="/" class="back">← Назад</a>
 
+    @if (country(); as selected) {
       <h1>{{ selected.name }}</h1>
+
+      <h2>Предстоящие праздники</h2>
 
       @for (holiday of selected.upcoming; track holiday.date.local + '-' + holiday.name) {
         <div class="parent-holiday">
@@ -13,6 +15,8 @@
       } @empty {
         <p>Предстоящих праздников нет.</p>
       }
-    </div>
+    } @else {
+      <p>Loading...</p>
+    }
   </div>
-}
+</div>
