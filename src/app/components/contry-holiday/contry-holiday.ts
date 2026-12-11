@@ -1,8 +1,7 @@
-import { Component, inject } from '@angular/core';
-import { toSignal } from '@angular/core/rxjs-interop';
+import { Component, inject, OnInit, signal } from '@angular/core';
 import { ActivatedRoute, RouterLink } from '@angular/router';
-import { map, switchMap } from 'rxjs';
 import { ContryService } from '../../services/contry.service';
+import { ICountry } from '../../interfaces/contry.interfaces';
 
 @Component({
   selector: 'app-contry-holidays',
@@ -10,14 +9,19 @@ import { ContryService } from '../../services/contry.service';
   templateUrl: './contry-holiday.html',
   styleUrl: './contry-holiday.css',
 })
-export class ContryHolidays {
+export class ContryHolidays implements OnInit {
   private readonly route = inject(ActivatedRoute);
   private readonly contryService = inject(ContryService);
 
-  country = toSignal(
-    this.route.paramMap.pipe(
-      map((params) => params.get('countrySlug')!),
-      switchMap((slug) => this.contryService.getCountry(slug)),
-    ),
-  );
+  country = signal<ICountry | null>(null);
+  loading = signal(true);
+
+  ngOnInit(): void {
+    const slug = this.route.snapshot.paramMap.get('countrySlug')!;
+
+    this.contryService.getCountry(slug).subscribe((country) => {
+      this.country.set(country);
+      this.loading.set(false);
+    });
+  }
 }

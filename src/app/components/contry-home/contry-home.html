@@ -1,9 +1,13 @@
 <div class="parent-countries">
-  @for (country of countries(); track country.slug) {
-    <a class="country" [routerLink]="['/country', country.slug]">
-      {{ country.name }}
-    </a>
-  } @empty {
-    <p>Load Country...</p>
+  @if (loading()) {
+    <p>Loading...</p>
+  } @else {
+    @for (country of countries(); track country.slug) {
+      <a class="country" [routerLink]="['/country', country.slug]">
+        {{ country.name }}
+      </a>
+    } @empty {
+      <p>Стран нет.</p>
+    }
   }
 </div>

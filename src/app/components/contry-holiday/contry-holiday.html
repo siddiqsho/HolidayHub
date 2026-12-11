@@ -2,7 +2,9 @@
   <div class="content">
     <a routerLink="/" class="back">← Назад</a>
 
-    @if (country(); as selected) {
+    @if (loading()) {
+      <p>Loading...</p>
+    } @else if (country(); as selected) {
       <h1>{{ selected.name }}</h1>
 
       <h2>Предстоящие праздники</h2>
@@ -15,8 +17,6 @@
       } @empty {
         <p>Предстоящих праздников нет.</p>
       }
-    } @else {
-      <p>Loading...</p>
     }
   </div>
 </div>

@@ -1,7 +1,7 @@
-import { Component, inject } from '@angular/core';
-import { toSignal } from '@angular/core/rxjs-interop';
+import { Component, inject, OnInit, signal } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { ContryService } from '../../services/contry.service';
+import { ICountry } from '../../interfaces/contry.interfaces';
 
 @Component({
   selector: 'app-contry-home',
@@ -9,8 +9,16 @@ import { ContryService } from '../../services/contry.service';
   templateUrl: './contry-home.html',
   styleUrl: './contry-home.css',
 })
-export class ContryHome {
+export class ContryHome implements OnInit {
   private readonly contryService = inject(ContryService);
 
-  countries = toSignal(this.contryService.getCountries(), { initialValue: [] });
+  countries = signal<ICountry[]>([]);
+  loading = signal(true);
+
+  ngOnInit(): void {
+    this.contryService.getCountries().subscribe((countries) => {
+      this.countries.set(countries);
+      this.loading.set(false);
+    });
+  }
 }
